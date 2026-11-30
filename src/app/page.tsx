@@ -141,6 +141,38 @@ const saleRoutes = [
   },
 ] as const;
 
+/*
+ * The at-a-glance block. Every row repeats a term stated in full elsewhere on
+ * this page, built from the same site.ts fields, so the summary cannot drift
+ * from the sections it summarises. Do not add a row the page does not support.
+ */
+const glanceFacts = [
+  {
+    term: "The buyer",
+    detail: `A licensed Queensland motor dealer, licence ${site.licenceNumber}`,
+  },
+  {
+    term: "The vehicles",
+    detail: "Any make, model or condition, registered or unregistered, running or not",
+  },
+  {
+    term: "The offer",
+    detail: `Up to ${site.maxPayout}, quoted on your specific vehicle`,
+  },
+  {
+    term: "The removal",
+    detail: "Free for a vehicle we buy in the confirmed service area, with no towing fee deducted",
+  },
+  {
+    term: "The payment",
+    detail: "Offer and payment method confirmed with you before pickup",
+  },
+  {
+    term: "The hours",
+    detail: `Open ${hours}, by phone or the quote form`,
+  },
+] as const;
+
 const recyclingSteps = [
   "Rusted and unusable components are stripped out",
   "All fluids are safely drained and contained",
@@ -576,6 +608,53 @@ export default function HomePage() {
               for what to tell us about each kind of access.
             </p>
           </div>
+        </div>
+      </Section>
+
+      {/*
+        At a glance: the page's query answered in one block, for the reader who
+        scrolls to the middle without reading the sections above. It restates
+        what those sections and site.ts already say and must not add a term of
+        its own. Boxed, because it sits between two sections and belongs to
+        neither.
+      */}
+      <Section id="at-a-glance">
+        <div className="mx-auto max-w-4xl rounded border border-hairline bg-surface-alt p-6 sm:p-8">
+          <SectionHeading align="left">Cash for cars Gold Coast at a glance</SectionHeading>
+          <p className="mb-6 text-lg">
+            Cash for cars is a direct sale. You sell the vehicle as it stands to a
+            licensed buyer, who quotes it, confirms the offer with you and
+            collects it, so there is no listing to write and no round of buyers
+            to meet. With {site.name} on the Gold Coast, that comes down to six
+            things.
+          </p>
+          <dl className="grid gap-3 sm:grid-cols-2">
+            {glanceFacts.map((fact) => (
+              <div key={fact.term} className="rounded border border-hairline bg-surface p-4">
+                <dt className="mb-1 text-sm font-bold text-ink-muted">{fact.term}</dt>
+                <dd className="font-bold text-ink-heading">{fact.detail}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6 text-lg">
+            For a quote, call{" "}
+            <a
+              href={site.phone.href}
+              data-cta="call-home-glance"
+              className="font-bold text-brand hover:underline"
+            >
+              {site.phone.display}
+            </a>{" "}
+            or{" "}
+            <a
+              href="#quote"
+              data-cta="quote-home-glance"
+              className="font-bold text-brand hover:underline"
+            >
+              fill in the quote form
+            </a>{" "}
+            with the make, model, year and condition, and we quote that vehicle.
+          </p>
         </div>
       </Section>
 

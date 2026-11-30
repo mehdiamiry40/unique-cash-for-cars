@@ -1168,6 +1168,46 @@ test("the homepage trust proof links its business claims to public registers", a
   assert.match(proofText, /Search for this licence number/);
 });
 
+test("the homepage at-a-glance block restates the published terms and adds none", async () => {
+  const home = await html("/");
+  const block = home.match(/<section\b[^>]*id="at-a-glance"[^>]*>[\s\S]*?<\/section>/i)?.[0];
+  assert.ok(block, "homepage does not render the at-a-glance section");
+  const text = plainText(block);
+
+  assert.equal((block.match(/<h2\b/gi) ?? []).length, 1, "at-a-glance block needs one h2");
+  assert.match(text, /Cash for cars Gold Coast at a glance/);
+
+  // The terms the meta description promises, stated in body copy from the
+  // same site.ts fields the rest of the page uses.
+  assert.match(text, new RegExp(`licensed Queensland motor dealer, licence ${site.licenceNumber}`));
+  assert.match(text, /Any make, model or condition/);
+  assert.ok(text.includes(`Up to ${site.maxPayout}`), "the offer cap must come from site.maxPayout");
+  assert.match(text, /Free for a vehicle we buy in the confirmed service area/);
+  assert.match(text, /payment method confirmed with you before pickup/);
+  assert.match(text, /Open 8am to 5pm, seven days/);
+
+  // A summary is where an unsupported promise is easiest to slip in. Same
+  // rules as the rest of the site: no named payment method, no promised
+  // timing, no superlatives.
+  for (const pattern of [
+    /same[- ]day/i,
+    /on the spot/i,
+    /\binstant/i,
+    /\bcash (?:in hand|on collection|on pickup|paid)\b/i,
+    /\bguarantee/i,
+    /\b(?:highest|best|top) (?:price|prices|dollar|cash)\b/i,
+  ]) {
+    assert.doesNotMatch(text, pattern, "at-a-glance block makes an unsupported claim");
+  }
+
+  const links = linksIn(block);
+  assert.ok(
+    links.some((link) => link.href === site.phone.href && link.text === site.phone.display),
+    "at-a-glance block has no phone link",
+  );
+  assert.match(block, /href="#quote"[^>]*data-cta="quote-home-glance"/);
+});
+
 test("the preserved WordPress image URLs still resolve", async () => {
   // These paths are kept so old image URLs, Google Images results and any
   // external hotlinks survive the move off WordPress.
