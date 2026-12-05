@@ -247,6 +247,7 @@ export const servicePages: ServicePage[] = [
       },
     ],
     related: [
+      "flood-damaged-car-queensland",
       "abandoned-car-private-property-queensland",
       "unregistered-vehicle-permit-queensland",
       "cancel-car-registration-queensland-after-sale",
