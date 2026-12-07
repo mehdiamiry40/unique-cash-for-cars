@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
 import { site } from "@/content/site";
 import { suburbPath, suburbs } from "@/content/suburbs";
@@ -42,6 +43,13 @@ export const metadata: Metadata = pageMeta({
  * Prices, payment and timing say only what site.ts supports: one published
  * cap, a payment method that is confirmed before pickup and never named, and
  * same-day collection that may be available and is never promised.
+ *
+ * The paperwork section (7 December 2026) is the buyer's summary: the six
+ * things we ask about before a collection is booked, one short paragraph each,
+ * with a link to the guide that carries the detail and its sources. The
+ * seller's step-by-step stays on /sell-my-car-gold-coast. Every Queensland
+ * statement in it is one a guide already makes; do not add a rule here that no
+ * guide supports.
  */
 
 /** "8am to 5pm, seven days", from site.openingHours. */
@@ -173,6 +181,116 @@ const glanceFacts = [
   },
 ] as const;
 
+const inlineLink =
+  "font-bold text-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+
+/** The day the paperwork section was last checked against TMR's pages. */
+const paperworkChecked = { iso: "2026-12-07", label: "7 December 2026" } as const;
+
+/*
+ * Queensland paperwork, as the buyer sees it. Each card states the rule in one
+ * or two sentences and hands the detail to a guide. The anchors describe the
+ * guide's topic and never use either pillar's query.
+ */
+const paperwork: { title: string; body: ReactNode }[] = [
+  {
+    title: "Proof the car is yours to sell",
+    body: (
+      <>
+        Have photo ID and proof that you own the vehicle, or that you have lawful
+        authority to sell it. We check identity and ownership at collection. If
+        the registration still shows a previous owner, fix that first: see{" "}
+        <Link href="/transferring-car-registration-in-queensland" className={inlineLink}>
+          transferring car registration in Queensland
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
+    title: "No roadworthy for a dealer trade",
+    body: (
+      <>
+        Queensland does not require a safety certificate when a registered
+        vehicle is traded to a licensed motor dealer, or when the vehicle is
+        already unregistered. A private sale of a registered car generally does
+        need one. Our guide to{" "}
+        <Link href="/sell-car-without-roadworthy-qld" className={inlineLink}>
+          when you can sell without a roadworthy
+        </Link>{" "}
+        sets out each path.
+      </>
+    ),
+  },
+  {
+    title: "Registration: transferred or cancelled",
+    body: (
+      <>
+        A car bought as a registered vehicle is transferred out of your name. A
+        registered car sold for parts has to be de-registered first, and only the
+        registered operator can cancel a registration. A registration that is
+        still current may carry a refund. See{" "}
+        <Link
+          href="/cancel-car-registration-queensland-after-sale"
+          className={inlineLink}
+        >
+          how to cancel car registration in Queensland
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
+    title: "Number plates",
+    body: (
+      <>
+        General-issue plates are handed in to Transport and Main Roads when a
+        registration is cancelled. Personalised plates belong to you, not the
+        car, so decide whether to keep, transfer or cancel them before the truck
+        arrives. The steps are in{" "}
+        <Link href="/selling-car-personalised-plates-queensland" className={inlineLink}>
+          selling a car with personalised plates
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
+    title: "Finance still owing",
+    body: (
+      <>
+        Ask the lender for a payout figure in writing and tell us finance is
+        involved. We do not complete a financed purchase until the lender&apos;s
+        payout and discharge are documented.{" "}
+        <Link href="/selling-a-car-with-finance-owing-queensland" className={inlineLink}>
+          Selling a car with finance owing
+        </Link>{" "}
+        explains how the payout works.
+      </>
+    ),
+  },
+  {
+    title: "Write-offs, estates and cars that are not yours",
+    body: (
+      <>
+        Each follows a process of its own. Start with the guide that matches:{" "}
+        <Link href="/statutory-vs-repairable-write-off-queensland" className={inlineLink}>
+          statutory and repairable write-offs
+        </Link>
+        ,{" "}
+        <Link href="/deceased-estate-car-sale-queensland" className={inlineLink}>
+          selling a deceased estate car
+        </Link>{" "}
+        or{" "}
+        <Link href="/abandoned-car-private-property-queensland" className={inlineLink}>
+          an abandoned car on private property
+        </Link>
+        .
+      </>
+    ),
+  },
+];
+
 const recyclingSteps = [
   "Rusted and unusable components are stripped out",
   "All fluids are safely drained and contained",
@@ -244,6 +362,16 @@ const faqs = [
     question: "What paperwork do I need?",
     answer:
       "Photo ID and proof that you own the vehicle or have lawful authority to sell it. If finance is owing, ask the lender for a payout letter. Registration, estate and abandoned-vehicle situations follow their own processes, so settle the relevant Transport and Main Roads, PPSR, RTA or QCAT requirements before collection.",
+  },
+  {
+    question: "Do I need to cancel my registration before you collect the car?",
+    answer:
+      "Not automatically. If the car is bought as a registered vehicle, the registration is transferred, not cancelled. If it is being bought unregistered or for parts, Queensland requires it to be de-registered first, and only the registered operator can cancel a registration. Tell us the registration status when you ask for a quote, and we confirm the documents for your vehicle before a collection is booked.",
+  },
+  {
+    question: "What happens to my number plates?",
+    answer:
+      "General-issue plates are normally handed in to Transport and Main Roads when a registration is cancelled, and you are given a receipt for them. Personalised plates belong to you, not the car, so you can keep, transfer or cancel them. Leave the plates on until you know which applies, then take off any you are keeping or handing in before the truck arrives.",
   },
   {
     question: "Is selling to you better than a private sale?",
@@ -606,6 +734,60 @@ export default function HomePage() {
                 how free car removal works on the Gold Coast
               </Link>{" "}
               for what to tell us about each kind of access.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      {/* Queensland paperwork: the buyer's summary, with the detail in the guides */}
+      <Section tone="alt" id="paperwork">
+        <div className="mx-auto max-w-5xl">
+          <SectionHeading>The Queensland paperwork for selling your car to us</SectionHeading>
+          <p className="mx-auto mb-8 max-w-3xl text-center text-lg">
+            Selling to a licensed motor dealer takes less paperwork than a private
+            sale, but there is still some. These are the six things we ask about
+            before a collection is booked. Each one links to the guide that covers
+            it in full.
+          </p>
+          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {paperwork.map((item) => (
+              <li key={item.title}>
+                <Card className="h-full">
+                  <h3 className="heading-md mb-2">{item.title}</h3>
+                  <p>{item.body}</p>
+                </Card>
+              </li>
+            ))}
+          </ul>
+          <div className="mx-auto mt-10 max-w-3xl space-y-4 text-lg">
+            <p>
+              Transport and Main Roads sets these rules, and they change. Its
+              pages on{" "}
+              <a
+                href="https://www.qld.gov.au/transport/registration/roadworthy"
+                className={inlineLink}
+              >
+                safety certificates
+              </a>{" "}
+              and{" "}
+              <a
+                href="https://www.qld.gov.au/transport/registration/cancel"
+                className={inlineLink}
+              >
+                cancelling registration
+              </a>{" "}
+              are the authority for your situation. For the seller&apos;s steps in
+              order, work through our{" "}
+              <Link href="/sell-my-car-gold-coast" className={inlineLink}>
+                sell my car Gold Coast checklist
+              </Link>
+              . We confirm the documents for your vehicle before a collection is
+              booked.
+            </p>
+            <p className="text-base text-ink-muted">
+              Paperwork notes last checked against Transport and Main Roads
+              guidance on{" "}
+              <time dateTime={paperworkChecked.iso}>{paperworkChecked.label}</time>.
             </p>
           </div>
         </div>
