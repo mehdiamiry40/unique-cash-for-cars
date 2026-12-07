@@ -2,7 +2,8 @@
 
 Audit date: 6 August 2026. Suburb pages restored: 19 November 2026 (see
 "Suburb pages" below). Homepage, removal pillar and seller page rewritten:
-26 November 2026 (see "What each commercial page answers" below).
+26 November 2026 (see "What each commercial page answers" below). Guides
+expanded and given a publisher block: 7 December 2026 (see "Guides" below).
 
 ## Objective
 
@@ -142,6 +143,49 @@ named, and same-day collection that may be available and is never promised.
 The sitemap dates these three pages by hand in `src/app/sitemap.ts`
 (`contentDates`). Change a date only when that page's copy changes. About,
 Contact and the guide hub have no content date and stay without a lastmod.
+
+## Guides
+
+Search Console showed the homepage and six Queensland paperwork guides losing
+between 23 and 45 average positions from 13-14 November 2026, when Google's
+November 2026 core update rolled out. Nothing technical had changed. The 7
+December 2026 pass answers that with more useful pages, not new ones.
+
+Every guide has one question it owns. The whole set was read for overlap and
+none was merged or redirected: where two guides touched the same subtopic, one
+carries the detail and the other links to it.
+
+| Guide | Owns | Hands off |
+|---|---|---|
+| `/cancel-car-registration-queensland-after-sale` | Ending a registration: who can cancel, form F3517, plates, refund, the three ways to lodge | The transfer to the transfer guide; personalised plates to the plates guide |
+| `/transferring-car-registration-in-queensland` | A registration that carries on: the seller's and buyer's halves, form F3520 | When a certificate is needed to the roadworthy guide |
+| `/sell-car-without-roadworthy-qld` | Which sale paths need a safety certificate | Moving an unregistered car to the permit guide; write-off rules to the write-off guide |
+| `/unregistered-vehicle-permit-queensland` | Driving an unregistered car: permit, exempt trips, CTP, towing | Sale paths to the roadworthy guide |
+| `/selling-car-personalised-plates-queensland` | Keeping, transferring or cancelling personalised plates | Cancelling the vehicle's registration to the cancellation guide |
+| `/statutory-vs-repairable-write-off-queensland` | The two classifications, checking status, who notifies TMR, re-registration | The repair-or-sell decision to the damaged-car guide |
+| `/abandoned-car-private-property-queensland` | A car that is not yours on land that is | Registration and sale steps to their own guides |
+
+Rules the guides must keep:
+
+- A Queensland process statement is checked against the government page it
+  links to. No fee amount, postal address or processing time is quoted unless
+  the page already carried it; link to TMR for those.
+- An FAQ block and its `FAQPage` schema are built from one array in
+  `src/content/*-guide.ts`. A test fails if a question or answer is in the
+  schema and not on the page, or if a page carries two `FAQPage` nodes.
+- Set `updated` in `posts.ts` when a guide is meaningfully rewritten. It
+  feeds the visible "Updated" date, `dateModified` and the sitemap lastmod.
+- `related` in `posts.ts` lists the guides shown under "Related guides".
+  Each must be another current guide.
+- Every guide ends with the publisher block (`GuidePublisher`, rendered by
+  the post layout): the brand, the registered operator, the ABN, the licence
+  number and the phone, all from `site.ts`. The guides are published by the
+  business. Do not add a named author, a qualification, a review or a claim
+  about years in business without evidence.
+
+The homepage gained a paperwork section the same day. It is the buyer's
+summary of six topics, each linked to its guide, and it must not grow into a
+copy of `/sell-my-car-gold-coast`, which keeps the seller's step-by-step.
 
 ## Consolidated location URLs
 
