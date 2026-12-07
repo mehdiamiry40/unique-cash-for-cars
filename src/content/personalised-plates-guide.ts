@@ -16,6 +16,11 @@ export const personalisedPlatesFaqs = [
       "Lodge a remove and/or attach personalised/customised number plates application (F2964) at a transport and motoring customer service centre, with evidence of identity for one registered operator and all plate owners and the standard plate fee. You receive standard plates for the car, which must be attached within one day.",
   },
   {
+    question: "Does the car need standard plates before I can sell it?",
+    answer:
+      "If you are keeping or cancelling your personalised plates, yes. TMR issues a set of standard plates when the personalised plates come off, and they must be attached within one day. TMR's seller guidance says standard plates must be attached before the registration transfer can be processed.",
+  },
+  {
     question: "Can I keep my personalised plates if I scrap the car?",
     answer:
       "Yes. When you cancel a vehicle's registration, TMR does not require you to surrender personalised or customised plates you are keeping. If you want the plate combination itself cancelled, that takes a separate cancel personalised/customised plate application (F5339) and the plates are handed in.",

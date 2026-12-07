@@ -1,6 +1,9 @@
 import { pageMeta } from "@/lib/seo";
 import { PostSchema } from "@/components/PostSchema";
 import { PostDetails } from "@/components/PostDetails";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { RelatedGuides } from "@/components/RelatedGuides";
+import { writeOffFaqs } from "@/content/write-off-guide";
 
 export const metadata = pageMeta({
   type: "article",
@@ -10,7 +13,7 @@ export const metadata = pageMeta({
   path: "/statutory-vs-repairable-write-off-queensland",
 });
 
-<PostSchema slug="statutory-vs-repairable-write-off-queensland" />
+<PostSchema slug="statutory-vs-repairable-write-off-queensland" faqs={writeOffFaqs} />
 
 # Statutory vs repairable write-off in Queensland
 
@@ -18,12 +21,16 @@ export const metadata = pageMeta({
 
 "Written off" is the phrase everyone uses, and it hides a distinction that decides what happens to the car for the rest of its life. If an insurer has used the term with you, the first question to ask is which kind.
 
+The short version: a **repairable write-off** can go back on the road after repairs and two inspections, and a **statutory write-off** never can. This guide covers how the two are decided, how to check which one a car is, who has to tell Transport and Main Roads (TMR), what each is worth, and what to do before you sell or keep the wreck.
+
 **This guide is general information, not legal advice.** Written-off vehicle rules are administered by Queensland
 Transport and Main Roads and do change. Check the current [written-off vehicle inspection
 requirements](https://www.qld.gov.au/transport/vehicle-safety/written-off-vehicles/inspections)
 for your vehicle before acting.
 
 ## The two classifications
+
+A vehicle becomes a write-off when it is assessed as a **total loss**: its market value before the damage is less than the cost of repairing it plus what the wreck is worth as salvage. The person who makes that assessment then has to classify it as one of two kinds, using standard damage criteria.
 
 **Repairable write-off.** The damage was severe enough that the insurer decided not to pay for repairs — usually because the repair bill approached or exceeded the car's market value — but the classification does not permanently bar the vehicle from the road. After repair, Queensland requires both a written-off vehicle inspection and a separate safety-certificate inspection before the vehicle can be considered for registration, along with the other current TMR requirements.
 
@@ -38,6 +45,26 @@ Age decides whether a car is recorded at all. TMR's [scheme rules](https://www.q
 It is about the nature of the damage, not the size of the repair bill. Structural damage to the body or chassis, severe fire damage, water that rose above the inner door sill inside the cabin, and damage to certain identifying or structural components push a vehicle toward statutory. Damage that is extensive but essentially cosmetic or mechanical tends toward repairable.
 
 This is why a car can be a total loss financially and still only be a repairable write-off, while another car with a smaller repair estimate is statutory because of *where* it was hit.
+
+## How to check a car's write-off status
+
+You do not have to take anyone's word for it. The written-off vehicle register is shared nationally and is searched through the [Personal Property Securities Register](https://www.ppsr.gov.au/). A search on the VIN can show whether the vehicle has been recorded as written off or stolen, and whether money is owing on it. A small fee applies.
+
+Three other places carry the same information:
+
+- **The insurer's paperwork.** The settlement letter or assessment states the classification.
+- **The label.** After a vehicle is written off, TMR requires a label on it stating whether it is a statutory or a repairable write-off. An insurer that leaves the wreck with you may give you the label to attach somewhere obvious.
+- **The seller, if the seller is a business.** Auction houses and motor dealers must tell a buyer the classification. A private seller is not required to, which is why a buyer should run the search before paying.
+
+A status is permanent. It does not change when the car is repaired, sold or taken to another state, and a vehicle can be written off more than once.
+
+## Who tells TMR, and when it falls to you
+
+In most cases you do nothing. Vehicle insurers, loss adjusters, dealers, auctioneers and auto parts dismantlers must notify TMR when they assess a notifiable vehicle as a total loss, and an insurer handling your claim will normally take care of it.
+
+It falls to the owner when nobody else has notified. The usual reason is that the car was uninsured or unregistered when it was damaged, so no insurer was involved. In that case TMR's [notification rules](https://www.qld.gov.au/transport/vehicle-safety/written-off-vehicles/notify) say you must notify before you sell or dispose of the vehicle. The form is the written-off vehicle notification form, **F4069**, and an individual lodges it when cancelling the vehicle's registration.
+
+Two practical points follow. If you keep a wreck after a payout, it stays on the register whether or not you ever repair it. And if the car is being cancelled as part of this, read our checklist for [cancelling Queensland registration after a sale](/cancel-car-registration-queensland-after-sale) first, because an insurer may take over the registration as part of the claim.
 
 ## What each one does to the value
 
@@ -57,9 +84,33 @@ The arithmetic is simply whether the reduction is smaller than what you can sell
 
 Two cautions. Check your policy about retaining salvage — not every policy allows it. And if there is finance on the car, the payout usually goes to the lender first, which changes the maths; our guide on [selling a car with finance owing](/selling-a-car-with-finance-owing-queensland) covers that.
 
+## Getting a repairable write-off back on the road
+
+The classification allows it, but the path has a fixed order:
+
+1. **Confirm the classification is repairable.** Check the paperwork, the label and the PPSR. Nothing below applies to a statutory write-off.
+2. **Have it repaired to a roadworthy condition.** Keep the invoices and receipts for the parts that go into it.
+3. **Pass a safety certificate inspection** at an approved inspection station.
+4. **Pass a written-off vehicle inspection.** This is a separate check, carried out by TMR's contracted inspection provider, of the identity of the vehicle and of the parts used in the repairs. TMR's [inspection page](https://www.qld.gov.au/transport/vehicle-safety/written-off-vehicles/inspections) has the current booking details.
+5. **Apply for registration** with both results.
+
+Some hail-damaged vehicles may be exempt from the written-off vehicle inspection if they meet TMR's criteria, so check that before you book one.
+
+Getting the car to those inspections has its own rules, because it is unregistered. TMR lists the trip to a safety certificate inspection, and the trip to a written-off vehicle inspection for a repairable write-off, among the journeys that need no unregistered vehicle permit, on conditions. It will not issue a permit for a written-off vehicle that simply needs moving, and a car that fails either inspection has to be transported from there. Our guide to [unregistered vehicle permits in Queensland](/unregistered-vehicle-permit-queensland) sets out the conditions.
+
+Passing does not clear the record. The vehicle stays on the written-off vehicle register as a repairable write-off, and that can affect what it sells for later.
+
+## What can be done with a statutory write-off
+
+It can be dismantled, and what is left can be recycled. It cannot be registered again anywhere in Australia, and it does not need a written-off vehicle inspection because there is nothing to inspect it for.
+
+Not every part can be reused. TMR's [scheme rules](https://www.qld.gov.au/transport/vehicle-safety/written-off-vehicles/how-scheme-works) rule out any component that records the VIN or chassis number, the chassis of a body-on-frame vehicle, and airbags that have deployed, been damaged, come out of a water, smoke or fire-damaged vehicle, or are under a recall. Other parts can be used to repair other vehicles if they still work, which is where the value of a statutory write-off comes from.
+
 ## If you are thinking of buying one
 
-Repairable write-offs may sell at a discount, but the repair and compliance costs are real. In Queensland the vehicle must pass both the written-off vehicle inspection and the separate safety-certificate inspection before registration can proceed. The register entry is permanent and can affect resale value and insurance options. Hidden structural damage is also expensive to discover late.
+Repairable write-offs may sell at a discount, but the repair and compliance costs are real. The two inspections above come before registration, the register entry is permanent and can affect resale value and insurance options, and hidden structural damage is expensive to discover late.
+
+Search the PPSR before you pay anyone. A private seller is not required to tell you that a car is on the written-off vehicle register, so the search is the buyer's protection.
 
 For a professional repairer with the equipment, it can work. As a first project, it frequently does not.
 
@@ -71,8 +122,33 @@ For a professional repairer with the equipment, it can work. As a first project,
 
 **Structural rust.** This is not automatically an insurance write-off. A qualified inspector or repairer must assess whether the affected vehicle can be repaired safely and economically. Our [damaged car guide](/what-to-do-with-a-damaged-car-on-the-gold-coast-a-complete-guide) explains the options after an inspection.
 
+## Common mistakes with a written-off car
+
+- **Accepting the salvage deduction without a quote.** The insurer's figure is an estimate. A real offer on the wreck is the only thing to compare it with.
+- **Assuming the status wears off.** It is permanent and national. Repairs, a new owner or a move interstate do not remove it.
+- **Treating an older car's payout as a recorded write-off.** If the car was more than 16 years old when it was damaged, it is not recorded in Queensland and none of the inspection rules apply.
+- **Selling an uninsured wreck before TMR knows about it.** Where no insurer was involved, the notification is the owner's job, and it comes before the sale.
+- **Budgeting for the repairs and forgetting the inspections.** A repairable write-off needs two, and it has to get to each one lawfully.
+- **Losing the paperwork.** The settlement letter and the label are what a buyer, an inspector or a dismantler will ask for.
+
+## What to have ready before you ask for a quote
+
+- The make, model and year, and what was damaged
+- The classification: statutory, repairable, or an older car that was paid out but not recorded
+- Whether an insurer assessed it, and whether you kept the wreck or are still deciding
+- Whether the registration is current, cancelled or expired, and whose name it is in
+- Whether there is finance owing
+- Whether the keys are there, and whether the car rolls and steers
+- Where it is: your driveway, a tow yard or a smash repairer, and whether storage is being charged
+
 ## Where to start
 
 Find out which classification you have — the insurer will tell you, and it is on the paperwork. Then get an actual quote on the car as it stands before agreeing to any salvage deduction.
 
-Our [Car Removal Gold Coast](/car-removal-gold-coast) service covers statutory and repairable write-offs, hail and flood cars, and vehicles that failed inspection on rust. Send the make, model, year and damage details for an individual quote and collection plan.
+We buy written-off vehicles, both statutory and repairable, along with hail and flood cars and vehicles that failed inspection on rust. Request a [Cash For Cars Gold Coast](/) quote with the make, model, year, classification and damage details. Our [Car Removal Gold Coast](/car-removal-gold-coast) page covers how a car that does not drive is collected from a home, a tow yard or a repairer.
+
+## Frequently asked questions
+
+<FaqAccordion faqs={writeOffFaqs} />
+
+<RelatedGuides slug="statutory-vs-repairable-write-off-queensland" />

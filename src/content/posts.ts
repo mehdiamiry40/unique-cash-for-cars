@@ -15,6 +15,10 @@
  * that has quietly gone stale is worse for trust than no guide, and Google
  * treats obviously outdated advice content accordingly. When you revise one,
  * set `updated` — it feeds dateModified in the BlogPosting schema.
+ *
+ * Seven paperwork guides were expanded and rechecked against TMR's pages on
+ * 7 December 2026. docs/two-keyword-seo-map.md ("Guides") records which
+ * question each guide owns, so two guides do not grow into each other.
  */
 
 export type Post = {
@@ -31,6 +35,13 @@ export type Post = {
   /** Set when the post has been meaningfully rewritten, not for typo fixes. */
   updated?: string;
   readingMinutes: number;
+  /**
+   * Slugs of the guides a reader of this one most often needs next, shown at
+   * the foot of the guide by <RelatedGuides>. Every slug must be another
+   * current guide in this file; a test fails on a typo, a self-link or a link
+   * to an archived post.
+   */
+  related?: readonly string[];
   /**
    * Kept for inbound links but excluded from the sitemap and flagged on the
    * blog index. Prefer a refresh or a 301 over leaving dated advice unmarked.
@@ -50,6 +61,12 @@ export const posts: Post[] = [
     date: "2026-09-29",
     updated: "2026-11-15",
     readingMinutes: 7,
+    related: [
+      "transferring-car-registration-in-queensland",
+      "cancel-car-registration-queensland-after-sale",
+      "unregistered-vehicle-permit-queensland",
+      "sell-car-without-roadworthy-qld",
+    ],
   },
   {
     slug: "blown-engine-repair-or-sell",
@@ -61,6 +78,12 @@ export const posts: Post[] = [
     imageAlt: "An older car with engine failure parked at a Gold Coast home while its owner weighs repair against sale",
     date: "2026-09-28",
     readingMinutes: 9,
+    related: [
+      "dead-hybrid-battery-repair-or-sell",
+      "how-much-is-my-scrap-car-worth-gold-coast",
+      "what-to-do-with-a-damaged-car-on-the-gold-coast-a-complete-guide",
+      "sell-car-without-roadworthy-qld",
+    ],
   },
   {
     slug: "dead-hybrid-battery-repair-or-sell",
@@ -72,6 +95,11 @@ export const posts: Post[] = [
     imageAlt: "A non-running car parked at a Gold Coast home while its owner decides whether to repair it",
     date: "2026-09-27",
     readingMinutes: 8,
+    related: [
+      "blown-engine-repair-or-sell",
+      "how-much-is-my-scrap-car-worth-gold-coast",
+      "where-do-old-junk-cars-go-in-gold-coast-car-selling-options-in-gold-coast-qld",
+    ],
   },
   {
     slug: "selling-car-personalised-plates-queensland",
@@ -82,7 +110,14 @@ export const posts: Post[] = [
     image: "/img/used-car-gold-coast.jpg",
     imageAlt: "A used car on the Gold Coast before its plates are dealt with for sale",
     date: "2026-09-25",
-    readingMinutes: 7,
+    updated: "2026-12-07",
+    readingMinutes: 9,
+    related: [
+      "cancel-car-registration-queensland-after-sale",
+      "transferring-car-registration-in-queensland",
+      "deceased-estate-car-sale-queensland",
+      "unregistered-vehicle-permit-queensland",
+    ],
   },
   {
     slug: "abandoned-car-private-property-queensland",
@@ -93,8 +128,14 @@ export const posts: Post[] = [
     image: "/img/car-abandoned.jpg",
     imageAlt: "A long-abandoned car left parked on private property on the Gold Coast",
     date: "2026-09-22",
-    updated: "2026-11-15",
-    readingMinutes: 7,
+    updated: "2026-12-07",
+    readingMinutes: 10,
+    related: [
+      "transferring-car-registration-in-queensland",
+      "cancel-car-registration-queensland-after-sale",
+      "deceased-estate-car-sale-queensland",
+      "how-much-is-my-scrap-car-worth-gold-coast",
+    ],
   },
   {
     slug: "unregistered-vehicle-permit-queensland",
@@ -105,8 +146,14 @@ export const posts: Post[] = [
     image: "/img/unwanted-car-gold-coast.jpg",
     imageAlt: "An unregistered car parked at a Gold Coast home before it is moved",
     date: "2026-09-18",
-    updated: "2026-11-15",
-    readingMinutes: 7,
+    updated: "2026-12-07",
+    readingMinutes: 10,
+    related: [
+      "sell-car-without-roadworthy-qld",
+      "cancel-car-registration-queensland-after-sale",
+      "selling-car-personalised-plates-queensland",
+      "selling-nsw-registered-car-queensland",
+    ],
   },
   {
     slug: "deceased-estate-car-sale-queensland",
@@ -119,6 +166,12 @@ export const posts: Post[] = [
     date: "2026-09-17",
     updated: "2026-11-15",
     readingMinutes: 7,
+    related: [
+      "transferring-car-registration-in-queensland",
+      "selling-car-personalised-plates-queensland",
+      "selling-a-car-with-finance-owing-queensland",
+      "cancel-car-registration-queensland-after-sale",
+    ],
   },
   {
     slug: "selling-car-with-lpg-queensland",
@@ -131,6 +184,11 @@ export const posts: Post[] = [
     date: "2026-09-16",
     updated: "2026-11-15",
     readingMinutes: 6,
+    related: [
+      "sell-car-without-roadworthy-qld",
+      "transferring-car-registration-in-queensland",
+      "unregistered-vehicle-permit-queensland",
+    ],
   },
   {
     slug: "sell-car-without-roadworthy-qld",
@@ -141,8 +199,14 @@ export const posts: Post[] = [
     image: "/wp-content/uploads/2020/01/cash-for-cars.jpg",
     imageAlt: "Close view of a car ready for a Queensland sale and roadworthy check",
     date: "2026-08-13",
-    updated: "2026-11-19",
-    readingMinutes: 6,
+    updated: "2026-12-07",
+    readingMinutes: 9,
+    related: [
+      "unregistered-vehicle-permit-queensland",
+      "cancel-car-registration-queensland-after-sale",
+      "transferring-car-registration-in-queensland",
+      "statutory-vs-repairable-write-off-queensland",
+    ],
   },
   {
     slug: "cancel-car-registration-queensland-after-sale",
@@ -153,7 +217,14 @@ export const posts: Post[] = [
     image: "/wp-content/uploads/2022/10/receive-cash-for-cars.jpg",
     imageAlt: "A vehicle owner completing the handover after selling a car",
     date: "2026-08-13",
-    readingMinutes: 6,
+    updated: "2026-12-07",
+    readingMinutes: 10,
+    related: [
+      "transferring-car-registration-in-queensland",
+      "selling-car-personalised-plates-queensland",
+      "unregistered-vehicle-permit-queensland",
+      "statutory-vs-repairable-write-off-queensland",
+    ],
   },
   {
     slug: "how-much-is-my-scrap-car-worth-gold-coast",
@@ -166,6 +237,12 @@ export const posts: Post[] = [
     date: "2026-07-28",
     updated: "2026-08-06",
     readingMinutes: 6,
+    related: [
+      "where-do-old-junk-cars-go-in-gold-coast-car-selling-options-in-gold-coast-qld",
+      "what-to-do-with-a-damaged-car-on-the-gold-coast-a-complete-guide",
+      "blown-engine-repair-or-sell",
+      "statutory-vs-repairable-write-off-queensland",
+    ],
   },
   {
     slug: "statutory-vs-repairable-write-off-queensland",
@@ -176,8 +253,14 @@ export const posts: Post[] = [
     image: "/img/car-front-damaged.jpg",
     imageAlt: "A car with severe front-end damage after a collision",
     date: "2026-07-28",
-    updated: "2026-11-15",
-    readingMinutes: 7,
+    updated: "2026-12-07",
+    readingMinutes: 11,
+    related: [
+      "what-to-do-with-a-damaged-car-on-the-gold-coast-a-complete-guide",
+      "cancel-car-registration-queensland-after-sale",
+      "selling-a-car-with-finance-owing-queensland",
+      "how-much-is-my-scrap-car-worth-gold-coast",
+    ],
   },
   {
     slug: "selling-a-car-with-finance-owing-queensland",
@@ -190,6 +273,11 @@ export const posts: Post[] = [
     date: "2026-07-28",
     updated: "2026-08-06",
     readingMinutes: 6,
+    related: [
+      "transferring-car-registration-in-queensland",
+      "statutory-vs-repairable-write-off-queensland",
+      "deceased-estate-car-sale-queensland",
+    ],
   },
   {
     slug: "transferring-car-registration-in-queensland",
@@ -200,8 +288,14 @@ export const posts: Post[] = [
     image: "/wp-content/uploads/2022/10/truck-removing-car.jpg",
     imageAlt: "A vehicle being collected after its ownership paperwork is completed",
     date: "2026-07-28",
-    updated: "2026-08-13",
-    readingMinutes: 6,
+    updated: "2026-12-07",
+    readingMinutes: 7,
+    related: [
+      "cancel-car-registration-queensland-after-sale",
+      "sell-car-without-roadworthy-qld",
+      "selling-car-personalised-plates-queensland",
+      "selling-nsw-registered-car-queensland",
+    ],
   },
   {
     slug: "what-to-do-with-a-damaged-car-on-the-gold-coast-a-complete-guide",
@@ -214,6 +308,12 @@ export const posts: Post[] = [
     date: "2024-06-18",
     updated: "2026-08-06",
     readingMinutes: 7,
+    related: [
+      "statutory-vs-repairable-write-off-queensland",
+      "blown-engine-repair-or-sell",
+      "how-much-is-my-scrap-car-worth-gold-coast",
+      "sell-car-without-roadworthy-qld",
+    ],
   },
   {
     slug: "where-do-old-junk-cars-go-in-gold-coast-car-selling-options-in-gold-coast-qld",
@@ -225,6 +325,11 @@ export const posts: Post[] = [
     imageAlt: "An end-of-life car ready for dismantling and recycling",
     date: "2024-03-12",
     readingMinutes: 6,
+    related: [
+      "how-much-is-my-scrap-car-worth-gold-coast",
+      "what-to-do-with-a-damaged-car-on-the-gold-coast-a-complete-guide",
+      "dead-hybrid-battery-repair-or-sell",
+    ],
   },
   {
     slug: "5-best-luxury-eco-friendly-cars-in-australia-2020",
