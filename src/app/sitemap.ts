@@ -14,7 +14,7 @@ import { suburbPath, suburbs } from "@/content/suburbs";
  * known content date and is listed without a lastmod.
  */
 const contentDates: Record<string, string> = {
-  "/": "2026-11-30",
+  "/": "2026-12-07",
   "/car-removal-gold-coast": "2026-11-26",
   "/sell-my-car-gold-coast": "2026-11-26",
 };

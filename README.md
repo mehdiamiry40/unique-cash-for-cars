@@ -97,7 +97,10 @@ security headers, images, accessibility state and preview-deployment noindex.
 For the suburb pages it also checks that each is a direct 200 at its slashless
 URL, that an unknown suburb slug is a 404, the suburb-scoped structured data,
 the links between neighbouring suburbs and from the homepage, and that the copy
-makes no claim about pickup frequency, payment method or customers.
+makes no claim about pickup frequency, payment method or customers. For the
+guides it checks that every FAQ in the schema is visible on the page, that each
+guide ends with the publisher block built from `site.ts`, and that its related
+guides are real, current guides.
 
 Next emits `308 Permanent Redirect` for `permanent: true`. Google treats 301
 and 308 as permanent redirects for signal consolidation. A retired URL reaches
@@ -124,6 +127,8 @@ src/
     robots.ts                        Production/preview crawl rules
   components/
     PrimaryServiceLinks.tsx          Shared two-pillar contextual links
+    GuidePublisher.tsx               "Who publishes this guide" block under every guide
+    RelatedGuides.tsx                Related-guide links at the foot of a guide
   content/
     site.ts                          Brand, contact and service-area details
     services.ts                      Car-removal pillar content

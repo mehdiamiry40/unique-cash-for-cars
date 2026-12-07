@@ -41,6 +41,9 @@ const { suburbs, retiredSuburbRedirects } = loadTypeScriptModule(
 const { site } = loadTypeScriptModule(
   fileURLToPath(new URL("../src/content/site.ts", import.meta.url)),
 );
+const { posts } = loadTypeScriptModule(
+  fileURLToPath(new URL("../src/content/posts.ts", import.meta.url)),
+);
 
 const execFileAsync = promisify(execFile);
 
@@ -142,6 +145,8 @@ const faqRoutes = [
   "/dead-hybrid-battery-repair-or-sell",
   "/blown-engine-repair-or-sell",
   "/selling-nsw-registered-car-queensland",
+  "/cancel-car-registration-queensland-after-sale",
+  "/statutory-vs-repairable-write-off-queensland",
 ];
 /**
  * Everything except the privacy policy shows a breadcrumb trail.
@@ -1366,6 +1371,213 @@ test("the roadworthy guide's visible FAQs match its FAQPage schema", async () =>
       text.includes(question.acceptedAnswer.text),
       `FAQ answer is schema-only: ${question.name}`,
     );
+  }
+});
+
+test("every FAQ in a page's FAQPage schema is visible on that page, word for word, and marked up once", async () => {
+  // FAQPage markup for questions a reader cannot see is structured-data spam.
+  // The suburb pages are held to this above; this covers the homepage, the
+  // seller page, the removal pillar and every guide that renders an accordion.
+  for (const path of faqRoutes) {
+    const source = await html(path);
+    const text = plainText(source);
+    const faqNodes = schemaNodes(source).filter((node) => node["@type"] === "FAQPage");
+
+    assert.equal(faqNodes.length, 1, `${path}: expected exactly one FAQPage node`);
+    const names = faqNodes[0].mainEntity.map((question) => question.name);
+    assert.equal(new Set(names).size, names.length, `${path}: a FAQ question is repeated`);
+    for (const question of faqNodes[0].mainEntity) {
+      assert.ok(text.includes(question.name), `${path}: FAQ question is schema-only: ${question.name}`);
+      assert.ok(
+        text.includes(question.acceptedAnswer.text),
+        `${path}: FAQ answer is schema-only: ${question.name}`,
+      );
+    }
+  }
+
+  // And a guide with no accordion must not carry the markup at all.
+  for (const path of postRoutes.filter((route) => !faqRoutes.includes(route))) {
+    const types = schemaNodes(await html(path)).map((node) => node["@type"]);
+    assert.ok(!types.includes("FAQPage"), `${path}: FAQPage schema without a visible FAQ block`);
+  }
+});
+
+test("every guide ends with a publisher block built from the business details in site.ts", async () => {
+  for (const path of postRoutes) {
+    const source = await html(path);
+    const blocks = source.match(/<aside\b[^>]*id="guide-publisher"[^>]*>[\s\S]*?<\/aside>/gi) ?? [];
+    assert.equal(blocks.length, 1, `${path}: expected exactly one publisher block`);
+    const block = blocks[0];
+    const text = plainText(block);
+
+    // Who is giving the advice, in the same words as the footer and homepage.
+    assert.ok(text.includes(`Written and maintained by ${site.name}`), `${path}: publisher name`);
+    assert.ok(text.includes(site.registeredEntityName), `${path}: registered entity`);
+    assert.ok(text.includes(`ABN ${site.abn}`), `${path}: ABN`);
+    assert.ok(text.includes(`Licence ${site.licenceNumber}`), `${path}: licence number`);
+    assert.ok(text.includes("Open 8am to 5pm, seven days"), `${path}: opening hours`);
+    assert.match(text, /not by a named individual/, `${path}: must not imply a personal author`);
+    assert.match(text, /general information/, `${path}: must say the guide is general information`);
+
+    const links = linksIn(block);
+    for (const [href, label] of [
+      ["https://abr.business.gov.au/ABN/View?id=39627952916", "ABN Lookup"],
+      [site.licenceRegisterUrl, "the Fair Trading register"],
+      ["/about", "the About page"],
+      ["/contact-us", "the contact page"],
+    ]) {
+      assert.ok(links.some((link) => link.href === href), `${path}: publisher block does not link to ${label}`);
+    }
+    assert.ok(
+      links.some((link) => link.href === site.phone.href && link.text === site.phone.display),
+      `${path}: publisher block has no phone link`,
+    );
+
+    // Nothing the business cannot evidence: no street address, no named
+    // person, no credentials, ratings, review counts or years in business.
+    for (const pattern of [
+      /\b\d+[A-Z]?\s+[A-Z][a-z]+\s+(?:St|Street|Rd|Road|Ave|Avenue|Dr|Drive)\b/,
+      /\b(?:review|reviews|rating|rated|stars?|testimonial)\b/i,
+      /\b(?:years?|decades?) (?:of experience|in business|in the industry)\b/i,
+      /\bsince (?:19|20)\d{2}\b/i,
+      /\b(?:certified|accredited|award|qualified|expert|specialist)s?\b/i,
+      /\bguarantee/i,
+    ]) {
+      assert.doesNotMatch(text, pattern, `${path}: publisher block makes an unsupported claim`);
+    }
+
+    // The structured data names the same organisation as author and publisher.
+    const nodes = schemaNodes(source);
+    const article = nodes.find((node) => node["@type"] === "BlogPosting");
+    const business = nodes.find((node) => node["@type"] === "AutomotiveBusiness");
+    assert.deepEqual(article.author, { "@id": business["@id"] }, `${path}: BlogPosting author`);
+    assert.deepEqual(article.publisher, { "@id": business["@id"] }, `${path}: BlogPosting publisher`);
+    assert.equal(business.name, site.name, `${path}: organisation name`);
+    assert.equal(business.legalName, site.registeredEntityName, `${path}: organisation legal name`);
+    assert.equal(business.taxID, site.abn, `${path}: organisation ABN`);
+    assert.equal(business.identifier.value, site.licenceNumber, `${path}: organisation licence`);
+  }
+});
+
+test("each current guide links to its related guides, and those are real, current guides", async () => {
+  const bySlug = new Map(posts.map((post) => [post.slug, post]));
+  const current = posts.filter((post) => !post.archived);
+  assert.ok(current.length >= 16, `only ${current.length} current guides found`);
+
+  for (const post of current) {
+    const path = `/${post.slug}`;
+    assert.ok(postRoutes.includes(path), `${path} is in posts.ts but not in postRoutes`);
+    assert.ok(
+      Array.isArray(post.related) && post.related.length >= 3,
+      `${path}: needs at least three related guides`,
+    );
+    assert.equal(new Set(post.related).size, post.related.length, `${path}: repeats a related guide`);
+
+    const links = linksIn(await html(path));
+    for (const slug of post.related) {
+      const other = bySlug.get(slug);
+      assert.ok(other, `${path}: related guide ${slug} does not exist`);
+      assert.notEqual(slug, post.slug, `${path}: lists itself as related`);
+      assert.ok(!other.archived, `${path}: related guide ${slug} is archived`);
+      assert.ok(
+        links.some((link) => link.href === `/${slug}` && link.text === other.title),
+        `${path}: no link to "${other.title}" under its own title`,
+      );
+    }
+    // Guides hand the seller on to the checklist page as well as the pillars.
+    assert.ok(
+      links.some((link) => link.href === "/sell-my-car-gold-coast"),
+      `${path}: no link to the seller's checklist`,
+    );
+  }
+});
+
+test("the guides rewritten on 7 December 2026 show that date and carry it in the sitemap", async () => {
+  const rewritten = [
+    "/cancel-car-registration-queensland-after-sale",
+    "/abandoned-car-private-property-queensland",
+    "/statutory-vs-repairable-write-off-queensland",
+    "/selling-car-personalised-plates-queensland",
+    "/unregistered-vehicle-permit-queensland",
+    "/sell-car-without-roadworthy-qld",
+    "/transferring-car-registration-in-queensland",
+  ];
+  const xml = await html("/sitemap.xml");
+
+  for (const path of rewritten) {
+    const post = posts.find((candidate) => `/${candidate.slug}` === path);
+    assert.ok(post, `${path} is not in posts.ts`);
+    assert.ok(post.updated >= "2026-12-07", `${path}: updated is ${post.updated}`);
+
+    const source = await html(path);
+    assert.match(
+      plainText(source.match(/<p class="post-details">[\s\S]*?<\/p>/)?.[0] ?? ""),
+      /Updated \d{1,2} [A-Z][a-z]+ \d{4}/,
+      `${path}: no visible updated date`,
+    );
+    const article = schemaNodes(source).find((node) => node["@type"] === "BlogPosting");
+    assert.equal(article.dateModified, post.updated, `${path}: dateModified`);
+
+    const entry = xml.match(
+      new RegExp(`<url>\\s*<loc>${publicOrigin}${path}</loc>([\\s\\S]*?)</url>`),
+    )?.[1];
+    assert.ok(entry, `${path} is not in the sitemap`);
+    assert.ok(
+      (entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] ?? "").startsWith(post.updated),
+      `${path}: sitemap lastmod is not the content date`,
+    );
+  }
+});
+
+test("the homepage paperwork section links each Queensland rule to its guide and to TMR", async () => {
+  const home = await html("/");
+  const block = home.match(/<section\b[^>]*id="paperwork"[^>]*>[\s\S]*?<\/section>/i)?.[0];
+  assert.ok(block, "homepage does not render the paperwork section");
+  const text = plainText(block);
+
+  assert.equal((block.match(/<h2\b/gi) ?? []).length, 1, "paperwork section needs one h2");
+  assert.equal((block.match(/<h3\b/gi) ?? []).length, 6, "paperwork section has six topics");
+  // The removal pillar's phrase stays off this page's headings.
+  for (const [, heading] of home.matchAll(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/gi)) {
+    assert.doesNotMatch(plainText(heading), /car removals? gold coast/i, "homepage heading uses the removal pillar's query");
+  }
+
+  const links = linksIn(block);
+  for (const href of [
+    "/transferring-car-registration-in-queensland",
+    "/sell-car-without-roadworthy-qld",
+    "/cancel-car-registration-queensland-after-sale",
+    "/selling-car-personalised-plates-queensland",
+    "/selling-a-car-with-finance-owing-queensland",
+    "/statutory-vs-repairable-write-off-queensland",
+    "/deceased-estate-car-sale-queensland",
+    "/abandoned-car-private-property-queensland",
+    "/sell-my-car-gold-coast",
+    "https://www.qld.gov.au/transport/registration/roadworthy",
+    "https://www.qld.gov.au/transport/registration/cancel",
+  ]) {
+    assert.ok(links.some((link) => link.href === href), `paperwork section does not link to ${href}`);
+  }
+  // No guide link here may carry either pillar's query as its anchor.
+  for (const link of links) {
+    assert.doesNotMatch(link.text, /cash for cars gold coast|car removal gold coast/i, link.href);
+  }
+
+  // React writes the attribute as dateTime, so match it case-insensitively.
+  assert.match(block, /<time[^>]*datetime="2026-12-07"[^>]*>7 December 2026<\/time>/i);
+
+  // Same rules as the at-a-glance block: no named payment method, no promised
+  // timing, no fee amounts, no superlatives.
+  for (const pattern of [
+    /same[- ]day/i,
+    /on the spot/i,
+    /\binstant/i,
+    /\bcash (?:in hand|on collection|on pickup|paid)\b/i,
+    /\bguarantee/i,
+    /\$\d/,
+    /\b(?:highest|best|top) (?:price|prices|dollar|cash)\b/i,
+  ]) {
+    assert.doesNotMatch(text, pattern, "paperwork section makes an unsupported claim");
   }
 });
 

@@ -2,6 +2,7 @@ import { pageMeta } from "@/lib/seo";
 import { PostSchema } from "@/components/PostSchema";
 import { PostDetails } from "@/components/PostDetails";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { RelatedGuides } from "@/components/RelatedGuides";
 import { unregisteredPermitFaqs } from "@/content/unregistered-permit-guide";
 
 export const metadata = pageMeta({
@@ -76,15 +77,24 @@ Match the dates. The CTP certificate and the permit should cover the same days, 
 
 ## How to apply
 
-You can apply [online through TMR](https://www.service.transport.qld.gov.au/unregisteredvehiclepermit/) or in person at a transport and motoring customer service centre. The online path needs a Queensland customer reference number — your licence number will usually do it.
+You can apply [online through TMR](https://www.service.transport.qld.gov.au/unregisteredvehiclepermit/) or in person at a transport and motoring customer service centre, where the form is the unregistered vehicle permit application, **F3523**. The online path needs a Queensland customer reference number — your licence number will usually do it. If you do not have one, apply in person, or have someone who holds a Queensland customer reference number apply for you.
+
+Have these settled before you start, because each one is an eligibility rule or a condition of the permit:
+
+- **The vehicle's VIN or chassis number.** A vehicle without one is generally not eligible.
+- **Where the journey starts and ends**, and the most direct route between the two.
+- **The dates.** One to seven days, and only as many as the trip needs.
+- **The CTP insurer.** Online you nominate a Class 22 insurer. A certificate you have already paid for can only be used at a counter.
+- **The plates.** They have to be off the car before a permit can be issued.
+- **Whether the car is safe to drive.** If the honest answer is no, a permit is not available and the car has to be transported.
 
 One practical difference between the two: the online service does not accept a prepaid Class 22 certificate, though you can nominate the CTP insurer of your choice while you buy the permit. If you have already paid for a certificate, take it to a counter instead. A permit also has to be bought in the state or territory where the journey starts, so an interstate collection is the other jurisdiction's paperwork, not Queensland's. For a car still on NSW registration, our guide to [selling a NSW registered car in Queensland](/selling-nsw-registered-car-queensland) sets out which state handles what.
 
 ## Towing sidesteps all of it
 
-Where a tow truck tows an unregistered vehicle, [TMR does not require an unregistered vehicle permit](https://www.qld.gov.au/transport/buying/unregistered/selling) for the towed car. The tow truck's rear number plate is removed and fixed to the rear of the unregistered vehicle, or an accessory plate issued to the tow truck is used instead. No permit fee, no Class 22 premium, no safety-condition test to satisfy.
+Where a tow truck tows an unregistered vehicle, [TMR does not require an unregistered vehicle permit](https://www.tmr.qld.gov.au/business-industry/accreditations/tow-truck-licensing-scheme/vehicle-licence) for the towed car. The tow truck's rear number plate is removed and fixed to the rear of the unregistered vehicle, or an accessory plate issued to the tow truck is used instead. No permit fee, no Class 22 premium, no safety-condition test to satisfy.
 
-That covers a tow truck. Towing the car yourself behind another vehicle is a different case: TMR lists towing an unregistered vehicle among the journeys a permit is for.
+That covers a tow truck. Towing the car yourself behind another vehicle is a different case: TMR lists towing an unregistered vehicle among the journeys a permit is for. And TMR's guidance on [selling an unregistered vehicle](https://www.qld.gov.au/transport/buying/unregistered/selling) is blunt about the unsafe ones: if the vehicle is not safe to drive, you need a tow truck to move it.
 
 For a car that is not going back on the road, that is almost always the cheaper and simpler path. It is also the only lawful one when the car will not roll, will not steer, has seized brakes or is missing wheels — conditions no permit can authorise a driver to take onto the M1.
 
@@ -95,6 +105,23 @@ Access is what changes a tow booking on the Gold Coast, not distance. An apartme
 A permit is a bridge back to the road. When there is no registration at the other end, the questions change: what to do with the plates, whether the registration is cancelled or has simply expired, and whether any refund is owing.
 
 Work that out before the car moves. Our checklist for [cancelling Queensland registration after a sale](/cancel-car-registration-queensland-after-sale) covers surrendering plates and claiming an eligible refund, and Queensland requires a registered vehicle sold for parts to be de-registered first — so the order matters. If you are weighing whether the car is worth putting back on the road at all, [what a scrap car is worth on the Gold Coast](/how-much-is-my-scrap-car-worth-gold-coast) sets out what a dismantler is actually paying for: make, model, year, condition, completeness and demand for the salvageable parts.
+
+## Common mistakes with an unregistered vehicle permit
+
+- **Applying with the plates still on.** A vehicle with plates attached, personalised ones included, is not eligible.
+- **Buying a permit for a car that will fail a safety inspection.** TMR will not issue one for a vehicle that is not safe to drive, and one that has already failed cannot be permitted around the failure.
+- **Treating the permit as insurance.** Class 22 CTP is bought separately, and its dates have to match the permit's.
+- **Padding the dates.** The first day is never refunded and an expired permit is not refunded at all.
+- **Stopping on the way.** A permit covers the most direct route, and the permit-free trips to an inspection or a customer service centre allow no other stops.
+- **Driving home from a failed inspection.** After a failed safety certificate, gas or written-off vehicle inspection the car cannot be driven or towed. It has to be transported.
+- **Buying a Queensland permit for a trip that starts interstate.** The permit comes from the state or territory where the journey begins.
+- **Paying for a permit when the car is being collected.** A car that leaves on a tow truck does not need one.
+
+## When to ask TMR, and when a permit is the wrong question
+
+Ask TMR before you pay if the vehicle is modified, imported, left-hand drive, written off or a heavy vehicle, or if it is under a recall or a police plate confiscation notice. Those are the eligibility rules with the most exceptions, and the [permit page](https://www.qld.gov.au/transport/buying/unregistered/uvp) lists them in full.
+
+If the car is being sold and is not going back on the road, the question is not which permit to buy. It is whether the registration needs cancelling, what happens to the plates and who collects the car.
 
 ## A short decision path
 
@@ -115,3 +142,5 @@ If yours is the second kind, request a [Cash For Cars Gold Coast](/) quote and s
 ## Frequently asked questions
 
 <FaqAccordion faqs={unregisteredPermitFaqs} />
+
+<RelatedGuides slug="unregistered-vehicle-permit-queensland" />

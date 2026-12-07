@@ -1,6 +1,9 @@
 import { pageMeta } from "@/lib/seo";
 import { PostSchema } from "@/components/PostSchema";
 import { PostDetails } from "@/components/PostDetails";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { RelatedGuides } from "@/components/RelatedGuides";
+import { cancelRegistrationFaqs } from "@/content/cancel-registration-guide";
 
 export const metadata = pageMeta({
   type: "article",
@@ -10,7 +13,7 @@ export const metadata = pageMeta({
   path: "/cancel-car-registration-queensland-after-sale",
 });
 
-<PostSchema slug="cancel-car-registration-queensland-after-sale" />
+<PostSchema slug="cancel-car-registration-queensland-after-sale" faqs={cancelRegistrationFaqs} />
 
 # How to cancel car registration in Queensland after a sale
 
@@ -38,18 +41,33 @@ If the sale path is not yet clear, start with our guide to [selling a car withou
 roadworthy in Queensland](/sell-car-without-roadworthy-qld). It separates the registered
 private-sale rule from dealer trades, unregistered vehicles and parts sales.
 
-## What you need to cancel Queensland registration
+## Who can cancel, and what you need
 
-TMR's current process requires the registered operator, or an authorised representative of an organisation, to complete the registration cancellation form. Before starting, have:
+A registration can be cancelled by a registered operator listed on it, or by a representative of the organisation listed as the registered operator. Nobody else can do it for you: not the buyer, not a wrecker and not the driver who collects the car.
+
+The request goes on TMR's cancellation of registration form, **F3517**. Before starting, have:
 
 - the vehicle registration number and registered operator details
-- the completed cancellation of registration form
+- the completed form, one for each registration you are cancelling, with the declarations in Section 7 filled in and your current mailing address
 - both general-issue number plates for a car, unless an exception applies
 - a number plate surrender receipt if another authority has already taken the plates
-- supporting documents for lost, stolen or destroyed plates where required
+- the cancel personalised/customised plate form, **F5339**, if you also want a personalised plate combination cancelled
 - the sale receipt, collection paperwork and copies of anything signed
 
-Only the registered operator can normally cancel the registration. If the recorded operator has died, TMR requires the registration to be transferred to the estate or another eligible person before cancellation so any refund reaches the correct recipient.
+If the recorded operator has died, TMR requires the registration to be transferred to the estate or another eligible person before cancellation, so any refund reaches the correct recipient. Our guide to [selling a deceased estate car in Queensland](/deceased-estate-car-sale-queensland) covers who can sign and in what order.
+
+## Cancelling a Queensland registration, step by step
+
+1. **Confirm it is a cancellation, not a transfer.** Use the list above. If the car is staying registered with a new owner, stop here and transfer it.
+2. **Check with the insurer if there is a claim.** For a damaged or written-off vehicle, ask the insurer before you request anything. It may deal with the registration as part of the claim.
+3. **Decide what happens to the plates.** General-issue plates are handed in. Personalised or customised plates are yours to keep unless you choose to cancel them as well.
+4. **Complete form F3517.** Sign it as the registered operator and complete the declarations that apply to you, including the one for plates that are lost, stolen or destroyed.
+5. **Take the plates off the car.** Do this before the vehicle is collected. You cannot hand in plates that have left on the back of a truck.
+6. **Lodge the form and the plates** in person, by mail or, where the plates are not required, by email. The three options are set out below.
+7. **Keep the plate surrender receipt and the confirmation.** File them with the sale receipt.
+8. **Hand the car over as an unregistered vehicle.** From this point it cannot be driven on the road as a registered car.
+
+Doing it in this order means the registration is still current and in your name when TMR receives the request, which is the condition for a refund.
 
 ## What happens to the number plates
 
@@ -63,19 +81,33 @@ If plates are lost, stolen or destroyed, declare that in the cancellation form. 
 
 If the registration is current and in your name when TMR receives the cancellation request, you may be eligible for a refund of the unused registration component and part of the compulsory third party premium.
 
-The refund is not simply every unused charge. TMR excludes some fees and levies, and deducts a cancellation administration fee. Check the current [Queensland registration costs and refund fee](https://www.qld.gov.au/transport/registration/costs/fees) before relying on a particular amount.
+The refund is not simply every unused charge. TMR does not refund the traffic improvement fee or other fees and surcharges, such as a registration renewal reinstatement fee and the compulsory third party levies, and it deducts a cancellation fee from the refund. Check the current [Queensland registration costs and refund fee](https://www.qld.gov.au/transport/registration/costs/fees) before relying on a particular amount.
 
-For a written-off vehicle, speak to the insurer first. The insurer may take ownership of the registration under the claim, which can affect whether the former operator receives the unused-registration refund. Where there is no insurer assessment, the cancellation form includes a process for notifying TMR of the write-off.
+For a written-off vehicle, speak to the insurer first. The insurer may take ownership of the registration under the claim, which can affect whether the former operator receives the unused-registration refund. Where there is no insurer assessment, the cancellation form includes a process for notifying TMR of the write-off, and our guide to [statutory and repairable write-offs](/statutory-vs-repairable-write-off-queensland) explains who has to notify and when.
+
+There is one more case worth knowing. If the car was damaged in an incident that was not covered by insurance and has not been used since, the form lets you ask for the refund to be backdated to the day after the accident.
+
+If the car has moved interstate, the Queensland registration does not cancel itself when the new state registers it. To claim a refund you still lodge the Queensland form, with the interstate authority's plate surrender receipt.
 
 ## Three ways to submit the cancellation
 
 TMR currently accepts a completed cancellation request:
 
-1. **In person** at a transport and motoring customer service centre or another listed registration service location, with the plates where required.
+1. **In person** at a transport and motoring customer service centre, or at a QGAP office, Magistrates Court or police station that provides registration services, with the plates where required.
 2. **By mail** with the signed form and plates or plate-surrender receipt where required.
 3. **By email** when the plates have already been surrendered or TMR does not require them to be surrendered.
 
 Use the addresses and eligibility instructions on the current TMR page rather than copying an old address from a forum or saved form.
+
+## After the registration is cancelled
+
+The car is now unregistered. That changes three things.
+
+**It cannot simply be driven.** A trip on the road needs an unregistered vehicle permit and CTP cover for the journey, unless it is one of the few trips TMR exempts. A car that is not safe to drive has to be towed or transported. Our guide to [unregistered vehicle permits in Queensland](/unregistered-vehicle-permit-queensland) sets out which trips need a permit and which cars cannot get one.
+
+**It can be sold without a safety certificate.** An unregistered vehicle does not need one to change hands, but the buyer will need one to register it again.
+
+**The paperwork becomes a receipt, not a transfer.** There is no registration to transfer, so the record of the sale is the document the two of you sign.
 
 ## Keep a clean paper trail after the car leaves
 
@@ -83,8 +115,34 @@ Cancellation deals with the registration record; it does not replace proof of sa
 
 Photograph the vehicle, VIN, odometer and plates at handover. Keep the plate-surrender receipt, cancellation confirmation, payment record and collection paperwork together. This evidence matters if a toll, infringement, registration question or ownership dispute appears later.
 
+If the car had a toll tag or was on a toll account, remove the tag and take the vehicle off the account. Cancelling the registration does not update a toll account for you.
+
+## Common mistakes that cost the refund or delay the sale
+
+- **Cancelling when the sale is really a transfer.** A car going to a new owner to keep driving is transferred. Cancel it and the buyer has an unregistered car to re-register.
+- **Leaving it for later.** A refund depends on the registration still being current when the request is made, and it covers the unused portion. A form that sits in a drawer costs you registration you are not using.
+- **Assuming the buyer or the tow driver will cancel it.** Only the registered operator can.
+- **Letting the car go with the plates still on.** You need them in your hand to surrender them.
+- **Emailing the form while you still hold the plates.** Email is only for registrations where the plates are already surrendered or not required.
+- **Cancelling in the middle of an insurance claim.** Ask the insurer first.
+- **Forgetting the personalised plates.** They are a separate decision and, if you are cancelling them, a separate form.
+- **Cancelling a deceased person's registration before transferring it.** The refund then goes looking for the wrong person.
+- **Driving the car to the buyer after cancelling.** It is unregistered from that point.
+
+## When to ask TMR, and when to ask us
+
+Ask TMR before you lodge anything if the registration is not in your name, the registered operator has died or police have confiscated the plates. If the vehicle is partway through an insurance claim, ask the insurer first. Those are the cases where the standard form is not the whole answer.
+
+Ask the buyer one question before you cancel: is the car being bought as a registered vehicle or as an unregistered one? If you are selling to us, tell us the registration status, which plates are fitted and whose name the car is in, and we confirm the documents for that vehicle before a collection is booked.
+
 ## Before booking a Gold Coast collection
 
 Confirm whether the car will be transferred registered, sold unregistered or de-registered for parts. Then tell the buyer which plates are fitted, whose name the vehicle is in, whether finance is owing and whether an insurer is involved.
 
 Once the paperwork path is clear, our [Car Removal Gold Coast](/car-removal-gold-coast) page covers access, pickup timing and what to prepare for the truck. For a vehicle-specific offer, request a [Cash For Cars Gold Coast](/) quote with the make, model, year, condition and exact collection location.
+
+## Frequently asked questions
+
+<FaqAccordion faqs={cancelRegistrationFaqs} />
+
+<RelatedGuides slug="cancel-car-registration-queensland-after-sale" />

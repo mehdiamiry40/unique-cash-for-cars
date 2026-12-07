@@ -2,6 +2,7 @@ import { pageMeta } from "@/lib/seo";
 import { PostSchema } from "@/components/PostSchema";
 import { PostDetails } from "@/components/PostDetails";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { RelatedGuides } from "@/components/RelatedGuides";
 import { roadworthyFaqs } from "@/content/roadworthy-guide";
 
 export const metadata = pageMeta({
@@ -45,9 +46,9 @@ Only an approved inspection station can issue the certificate. For a private sel
 
 You may advertise the vehicle before it has a certificate. The certificate is needed before the ordinary private disposal, not before the listing goes online.
 
-The seller is responsible for obtaining it and giving the buyer the original handwritten certificate, a digital copy of an electronic certificate, or its electronic certificate number. The buyer cannot complete the standard transfer without a current certificate, and the seller can remain exposed to tolls and infringements while the registration stays in their name.
+The seller is responsible for obtaining it and giving the buyer the original handwritten certificate, a digital copy of an electronic certificate, or its electronic certificate number. The buyer cannot complete the standard transfer without a current certificate, and the seller can remain exposed to tolls and infringements while the registration stays in their name. TMR can fine a seller who disposes of a registered vehicle without a current certificate, so "the buyer said they would sort it out" is not a plan.
 
-Queensland requires the registration transfer process to be completed within 14 days. If the vehicle has an LPG or another gas fuel system, a separate gas certificate may also be required; our guide to [selling a car with LPG in Queensland](/selling-car-with-lpg-queensland) explains when. Our [Queensland registration-transfer guide](/transferring-car-registration-in-queensland) explains the seller and buyer steps.
+Queensland requires the registration transfer process to be completed within 14 days. The transfer itself runs on the vehicle registration transfer application, form F3520: both of you sign it, and the seller keeps Part B. If the buyer does not finish their part in time, TMR's [seller transfer steps](https://www.qld.gov.au/transport/registration/transfer/seller-transfer) say the seller should lodge Part B or transfer the registration online, which is what takes your name off the car. If the vehicle has an LPG or another gas fuel system, a separate gas certificate may also be required; our guide to [selling a car with LPG in Queensland](/selling-car-with-lpg-queensland) explains when. Our [Queensland registration-transfer guide](/transferring-car-registration-in-queensland) explains the seller and buyer steps.
 
 ## Selling an unregistered car without a roadworthy
 
@@ -90,6 +91,39 @@ A **repairable write-off** may be eligible for Queensland registration after the
 
 Where an owner must notify TMR of a total loss, that notification is required before selling or disposing of the notifiable vehicle or an identifying-number part. Read TMR's current [written-off vehicle notification guidance](https://www.qld.gov.au/transport/vehicle-safety/written-off-vehicles/notify) and our explanation of [statutory and repairable write-offs](/statutory-vs-repairable-write-off-queensland) before arranging collection.
 
+## What to have ready for each sale path
+
+**Private sale of a registered car**
+
+- A current safety certificate from an approved inspection station
+- A gas certificate as well, if the car has an LPG or other gas system
+- The transfer form, F3520, or the details to start the transfer online
+- Photo ID, and a receipt for both of you to sign
+
+**Trade to a licensed motor dealer**
+
+- No safety certificate
+- Photo ID and proof that the car is yours to sell
+- The dealer's licence details, checked against the public register before you sign
+- A payout letter if finance is owing
+
+**Unregistered sale, or a sale for parts**
+
+- No safety certificate
+- The cancellation confirmation and plate surrender receipt, if the car was registered until recently
+- A signed receipt with the date, the make and model, and the VIN, chassis or engine number
+- A plan for moving the car that does not involve driving it unregistered
+
+## Common mistakes when selling without a roadworthy
+
+- **Assuming a damaged car is exempt.** Damage changes which path makes sense. It does not remove the certificate rule from a private sale of a registered car.
+- **Assuming any car buyer is a licensed dealer.** The dealer exemption belongs to the licence holder. Search the register for the business that is actually buying the car.
+- **Paying for an inspection the sale does not need.** If the car is going to a licensed dealer or being sold unregistered, the certificate is money spent on the wrong path.
+- **Relying on an old certificate.** For a private seller it lasts two months or 2,000 km, whichever comes first, and it covers one transfer only.
+- **Selling a registered car "for parts" without de-registering it.** TMR requires the registration to be cancelled first.
+- **Driving the car to the buyer because it is only a short trip.** An unregistered or unsafe car needs a permit or a truck, however short the distance.
+- **Leaving the transfer to the buyer.** Until the record changes, the tolls and fines come to you.
+
 ## Checklist before you accept an offer
 
 1. Confirm whether the vehicle is registered, unregistered or formally written off.
@@ -105,3 +139,5 @@ For a vehicle-specific offer, request a [Cash For Cars Gold Coast](/) quote and 
 ## Frequently asked questions
 
 <FaqAccordion faqs={roadworthyFaqs} />
+
+<RelatedGuides slug="sell-car-without-roadworthy-qld" />
