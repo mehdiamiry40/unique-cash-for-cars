@@ -1213,6 +1213,56 @@ test("the homepage at-a-glance block restates the published terms and adds none"
   assert.match(block, /href="#quote"[^>]*data-cta="quote-home-glance"/);
 });
 
+test("the homepage coverage section names the nearby Gold Coast suburbs as plain text, with the address caveat", async () => {
+  const home = await html("/");
+  const block = home.match(/<dl\b[^>]*id="other-gold-coast-suburbs"[^>]*>[\s\S]*?<\/dl>/i)?.[0];
+  assert.ok(block, "homepage does not render the other-suburbs list");
+
+  // The list may only name places a Gold Coast suburb page already names as
+  // nearby, and it names all of them, so the two cannot drift apart.
+  const nearby = [
+    ...new Set(
+      suburbs
+        .filter((suburb) => suburb.region === "Gold Coast")
+        .flatMap((suburb) => suburb.nearbyPlaces),
+    ),
+  ].sort();
+  const named = [...block.matchAll(/<dd\b[^>]*>([\s\S]*?)<\/dd>/gi)].flatMap(([, body]) =>
+    plainText(body).split(/,\s*|\s+and\s+/),
+  );
+  assert.equal((block.match(/<dt\b/gi) ?? []).length, 4, "the list has four areas");
+  assert.equal(new Set(named).size, named.length, "a suburb is named twice in the list");
+  assert.deepEqual([...named].sort(), nearby, "the list must match the suburb pages' nearby places");
+
+  // None of these has a page, and seven had URLs that now redirect to the
+  // homepage, so the names are text and never links.
+  assert.equal(linksIn(block).length, 0, "the other-suburbs list must not contain links");
+  const text = plainText(home);
+  for (const route of retiredLocationRoutes) {
+    assert.ok(!home.includes(`href="${route}"`), `homepage links to retired ${route}`);
+  }
+
+  // Naming a suburb is not a coverage promise. The caveat sits beside the list.
+  assert.match(text, /Other Gold Coast suburbs/);
+  assert.match(
+    text,
+    /give us the suburb and street, and we confirm coverage for that exact pickup address before you accept/,
+  );
+
+  // The coverage FAQ, which is also the FAQPage answer, names the same places
+  // and keeps the same caveat.
+  const faqPage = schemaNodes(home).find((node) => node["@type"] === "FAQPage");
+  const coverage = faqPage.mainEntity.find(
+    (entry) => entry.name === "Which parts of the Gold Coast do you collect from?",
+  );
+  assert.ok(coverage, "homepage has no coverage FAQ");
+  const answer = coverage.acceptedAnswer.text;
+  for (const place of [...nearby, ...suburbs.map((suburb) => suburb.name)]) {
+    assert.ok(answer.includes(place), `coverage FAQ does not name ${place}`);
+  }
+  assert.match(answer, /we confirm coverage for that address before you accept/);
+});
+
 test("the preserved WordPress image URLs still resolve", async () => {
   // These paths are kept so old image URLs, Google Images results and any
   // external hotlinks survive the move off WordPress.

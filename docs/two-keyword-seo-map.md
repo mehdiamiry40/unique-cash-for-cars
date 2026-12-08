@@ -4,6 +4,8 @@ Audit date: 6 August 2026. Suburb pages restored: 19 November 2026 (see
 "Suburb pages" below). Homepage, removal pillar and seller page rewritten:
 26 November 2026 (see "What each commercial page answers" below). Guides
 expanded and given a publisher block: 7 December 2026 (see "Guides" below).
+Homepage coverage block for the other Gold Coast suburbs: 8 December 2026 (see
+"Suburb pages" below).
 
 ## Objective
 
@@ -118,6 +120,18 @@ months, at position 57.5), so the suburb pages now hand that query back to its
 owner in the text and not only in the service cards. The sentence lives in the
 suburb template, not in `suburbs.ts`. The removal pillar links to each Gold
 Coast suburb page with an anchor that names that suburb's access problem.
+
+Since 8 December 2026 the homepage coverage section also names the Gold Coast
+suburbs that have no page: the 25 places the eight Gold Coast suburb pages list
+in `nearbyPlaces`, grouped as north, central, south and inland. They are plain
+text and never links, because none has a page and seven had URLs that redirect
+to `/`. The coverage FAQ names the same places from the same array. Naming them
+is still not a coverage claim: the block and the FAQ both say coverage is
+confirmed for the exact pickup address before the seller accepts. A test fails
+if the list and `nearbyPlaces` differ, so add a place to a suburb page first.
+The same day, the six guides that had no in-body link to `/` gained one, with
+the anchor "Cash For Cars Gold Coast". A one-sentence link is not a rewrite, so
+their `updated` dates did not move.
 
 There is no hub page. `/cash-for-cars` still redirects to `/`, because a hub
 would compete with the homepage for its own query.
