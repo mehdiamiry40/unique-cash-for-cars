@@ -308,6 +308,67 @@ function listOf(names: readonly string[]): string {
 }
 
 /*
+ * Gold Coast suburbs that have no page of their own, named in the coverage
+ * section and in the coverage FAQ from this one array.
+ *
+ * Every name is already a `nearbyPlaces` entry on a Gold Coast suburb page in
+ * suburbs.ts, and a rendered test fails if this list and those entries differ.
+ * Plain text only. Seven of these names had URLs that now redirect to this
+ * page, so none is linked. Naming a suburb is not a coverage promise: the copy
+ * around the list says coverage is confirmed for the exact pickup address.
+ *
+ * `where` places each group in a sentence, to match the north, south and
+ * inland wording of the section's opening paragraph.
+ */
+const otherSuburbs = [
+  {
+    area: "Northern Gold Coast",
+    where: "in the north",
+    places: [
+      "Biggera Waters",
+      "Runaway Bay",
+      "Arundel",
+      "Parkwood",
+      "Hope Island",
+      "Oxenford",
+      "Coomera",
+    ],
+  },
+  {
+    area: "Central Gold Coast",
+    where: "in the centre",
+    places: [
+      "Main Beach",
+      "Bundall",
+      "Ashmore",
+      "Molendinar",
+      "Broadbeach",
+      "Broadbeach Waters",
+      "Clear Island Waters",
+      "Mermaid Beach",
+    ],
+  },
+  {
+    area: "Southern Gold Coast",
+    where: "in the south",
+    places: ["Miami", "Burleigh Waters", "Varsity Lakes", "Palm Beach"],
+  },
+  {
+    area: "Inland",
+    where: "inland",
+    places: ["Gaven", "Pacific Pines", "Highland Park", "Carrara", "Merrimac", "Mudgeeraba"],
+  },
+] as const;
+
+/** "A and B in the north; C and D in the centre; … and E and F inland". */
+const otherSuburbsPhrase = otherSuburbs
+  .map((group, index) => {
+    const phrase = `${listOf(group.places)} ${group.where}`;
+    return index === otherSuburbs.length - 1 ? `and ${phrase}` : phrase;
+  })
+  .join("; ");
+
+/*
  * Shown in the accordion and marked up as FAQPage from the same array, so the
  * visible answers and the structured data cannot drift apart. Plain strings
  * only: an answer with a link in it would not match its schema text.
@@ -332,6 +393,16 @@ const faqs = [
       "Sedans, hatchbacks, wagons, utes, vans, 4WDs, SUVs, trucks and buses, in petrol, diesel, hybrid or electric. Registered or unregistered, running or not, including accident-damaged, hail-damaged, flood-affected and written-off vehicles. Tell us if an insurer has assessed the car, because a recorded write-off has its own Queensland rules.",
   },
   {
+    question: "Do you buy unregistered cars?",
+    answer:
+      "Yes. We buy vehicles registered or unregistered, running or not. Queensland generally does not require a safety certificate when the vehicle is already unregistered, and because the car travels on a truck, it is not driven on the road to reach us. Tell us the registration status and where the car is parked when you ask for a quote. You still need photo ID and proof that you own the vehicle or have lawful authority to sell it.",
+  },
+  {
+    question: "Do you buy utes, vans, trucks and other commercial vehicles?",
+    answer:
+      "Yes. Utes, vans, trucks and buses are among the vehicles we buy, registered or unregistered, running or not. We quote the specific vehicle on its make, model, year, condition and how complete it is. If it is registered to a company and not to a person, say so when you ask for a quote, because the ownership paperwork differs, and we confirm the documents before a collection is booked.",
+  },
+  {
     question: "Is the removal free, or is towing taken out of the offer?",
     answer:
       "For a vehicle we agree to buy inside the confirmed service area, removal is included. There is no separate callout fee or towing charge, and no towing cost is deducted from the offer at pickup.",
@@ -345,7 +416,7 @@ const faqs = [
     question: "Which parts of the Gold Coast do you collect from?",
     answer: `We collect across the Gold Coast, including ${listOf(
       coastalSuburbs.map((suburb) => suburb.name),
-    )}. Give us the suburb and street when you ask for a quote and we confirm coverage for that address before you accept. ${listOf(
+    )}. The suburbs around them include ${otherSuburbsPhrase}. Give us the suburb and street when you ask for a quote and we confirm coverage for that address before you accept. ${listOf(
       furtherSuburbs.map((suburb) => suburb.name),
     )} are outside the Gold Coast and have their own pages.`,
   },
@@ -868,6 +939,31 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
+        {/*
+          The Gold Coast suburbs around those eight, as plain text. They are the
+          places the suburb pages already name as nearby. No links: none has a
+          page, and seven had URLs that now redirect here.
+        */}
+        <h3 className="heading-md mx-auto mt-12 mb-3 max-w-2xl text-center">
+          Other Gold Coast suburbs
+        </h3>
+        <p className="mx-auto mb-8 max-w-2xl text-center text-lg">
+          Those eight are not the whole Gold Coast. These are the suburbs around
+          them, grouped by area. If your car is in one of them, ask for a quote
+          the same way: give us the suburb and street, and we confirm coverage
+          for that exact pickup address before you accept.
+        </p>
+        <dl
+          id="other-gold-coast-suburbs"
+          className="mx-auto grid max-w-4xl gap-3 sm:grid-cols-2"
+        >
+          {otherSuburbs.map((group) => (
+            <div key={group.area} className="rounded border border-hairline bg-surface p-4">
+              <dt className="mb-1 text-sm font-bold text-ink-muted">{group.area}</dt>
+              <dd className="font-semibold text-ink-heading">{listOf(group.places)}</dd>
+            </div>
+          ))}
+        </dl>
         <h3 className="heading-md mx-auto mt-12 mb-3 max-w-2xl text-center">
           Ipswich, Logan and Toowoomba
         </h3>
