@@ -1249,16 +1249,26 @@ test("the homepage coverage section names the nearby Gold Coast suburbs as plain
     /give us the suburb and street, and we confirm coverage for that exact pickup address before you accept/,
   );
 
-  // The coverage FAQ, which is also the FAQPage answer, names the same places
-  // and keeps the same caveat.
+  // The coverage FAQ, which is also the FAQPage answer, names the suburbs that
+  // have a page and keeps the same caveat. It must not repeat the other-suburbs
+  // list: the same 25 place names twice on the page and again in the schema is
+  // the "block of text that lists cities" Google's spam policies call keyword
+  // stuffing. Those names stay in the one list above.
   const faqPage = schemaNodes(home).find((node) => node["@type"] === "FAQPage");
   const coverage = faqPage.mainEntity.find(
     (entry) => entry.name === "Which parts of the Gold Coast do you collect from?",
   );
   assert.ok(coverage, "homepage has no coverage FAQ");
   const answer = coverage.acceptedAnswer.text;
-  for (const place of [...nearby, ...suburbs.map((suburb) => suburb.name)]) {
+  for (const place of suburbs.map((suburb) => suburb.name)) {
     assert.ok(answer.includes(place), `coverage FAQ does not name ${place}`);
+  }
+  const withPage = new Set(suburbs.map((suburb) => suburb.name));
+  for (const place of nearby.filter((name) => !withPage.has(name))) {
+    assert.ok(
+      !new RegExp(`\\b${place}\\b(?! Waters)`).test(answer),
+      `coverage FAQ repeats ${place} from the other-suburbs list`,
+    );
   }
   assert.match(answer, /we confirm coverage for that address before you accept/);
 });

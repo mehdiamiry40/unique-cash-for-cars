@@ -5,7 +5,8 @@ Audit date: 6 August 2026. Suburb pages restored: 19 November 2026 (see
 26 November 2026 (see "What each commercial page answers" below). Guides
 expanded and given a publisher block: 7 December 2026 (see "Guides" below).
 Homepage coverage block for the other Gold Coast suburbs: 8 December 2026 (see
-"Suburb pages" below).
+"Suburb pages" below). Spam-policy audit, repeated suburb list
+trimmed from the coverage FAQ: 9 December 2026 (see "Suburb pages" below).
 
 ## Objective
 
@@ -125,10 +126,15 @@ Since 8 December 2026 the homepage coverage section also names the Gold Coast
 suburbs that have no page: the 25 places the eight Gold Coast suburb pages list
 in `nearbyPlaces`, grouped as north, central, south and inland. They are plain
 text and never links, because none has a page and seven had URLs that redirect
-to `/`. The coverage FAQ names the same places from the same array. Naming them
-is still not a coverage claim: the block and the FAQ both say coverage is
-confirmed for the exact pickup address before the seller accepts. A test fails
-if the list and `nearbyPlaces` differ, so add a place to a suburb page first.
+to `/`. Naming them is still not a coverage claim: the block and the FAQ both
+say coverage is confirmed for the exact pickup address before the seller
+accepts. A test fails if the list and `nearbyPlaces` differ, so add a place to
+a suburb page first. The 25 names appear on the homepage once, in that block.
+For one day the coverage FAQ repeated them, which put the list on the page
+twice and in the `FAQPage` schema a third time. The 9 December 2026 spam-policy
+audit removed the repeat, because a repeated list of places is Google's own
+example of keyword stuffing. The FAQ names only the suburbs that have a page,
+and a test fails if it names one of the 25 again.
 The same day, the six guides that had no in-body link to `/` gained one, with
 the anchor "Cash For Cars Gold Coast". A one-sentence link is not a rewrite, so
 their `updated` dates did not move.
