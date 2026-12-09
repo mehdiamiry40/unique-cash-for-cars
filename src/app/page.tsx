@@ -308,22 +308,24 @@ function listOf(names: readonly string[]): string {
 }
 
 /*
- * Gold Coast suburbs that have no page of their own, named in the coverage
- * section and in the coverage FAQ from this one array.
+ * Gold Coast suburbs that have no page of their own, named once on this
+ * page, in the coverage section.
+ *
+ * Once only. Until 9 December 2026 the coverage FAQ repeated all 25 names, so
+ * the page listed them twice and the FAQPage schema a third time. A list of
+ * places repeated like that is what Google's spam policies call keyword
+ * stuffing, so the FAQ went back to naming only the suburbs that have a page.
+ * A rendered test fails if the FAQ names one of these again.
  *
  * Every name is already a `nearbyPlaces` entry on a Gold Coast suburb page in
  * suburbs.ts, and a rendered test fails if this list and those entries differ.
  * Plain text only. Seven of these names had URLs that now redirect to this
  * page, so none is linked. Naming a suburb is not a coverage promise: the copy
  * around the list says coverage is confirmed for the exact pickup address.
- *
- * `where` places each group in a sentence, to match the north, south and
- * inland wording of the section's opening paragraph.
  */
 const otherSuburbs = [
   {
     area: "Northern Gold Coast",
-    where: "in the north",
     places: [
       "Biggera Waters",
       "Runaway Bay",
@@ -336,7 +338,6 @@ const otherSuburbs = [
   },
   {
     area: "Central Gold Coast",
-    where: "in the centre",
     places: [
       "Main Beach",
       "Bundall",
@@ -350,23 +351,13 @@ const otherSuburbs = [
   },
   {
     area: "Southern Gold Coast",
-    where: "in the south",
     places: ["Miami", "Burleigh Waters", "Varsity Lakes", "Palm Beach"],
   },
   {
     area: "Inland",
-    where: "inland",
     places: ["Gaven", "Pacific Pines", "Highland Park", "Carrara", "Merrimac", "Mudgeeraba"],
   },
 ] as const;
-
-/** "A and B in the north; C and D in the centre; … and E and F inland". */
-const otherSuburbsPhrase = otherSuburbs
-  .map((group, index) => {
-    const phrase = `${listOf(group.places)} ${group.where}`;
-    return index === otherSuburbs.length - 1 ? `and ${phrase}` : phrase;
-  })
-  .join("; ");
 
 /*
  * Shown in the accordion and marked up as FAQPage from the same array, so the
@@ -416,7 +407,7 @@ const faqs = [
     question: "Which parts of the Gold Coast do you collect from?",
     answer: `We collect across the Gold Coast, including ${listOf(
       coastalSuburbs.map((suburb) => suburb.name),
-    )}. The suburbs around them include ${otherSuburbsPhrase}. Give us the suburb and street when you ask for a quote and we confirm coverage for that address before you accept. ${listOf(
+    )}. Give us the suburb and street when you ask for a quote and we confirm coverage for that address before you accept. ${listOf(
       furtherSuburbs.map((suburb) => suburb.name),
     )} are outside the Gold Coast and have their own pages.`,
   },
